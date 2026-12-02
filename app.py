@@ -1,13 +1,14 @@
 """uge-shop - a deliberately insecure Flask service for the TP3 DevSecOps lab.
 DO NOT DEPLOY. Every flaw here is intentional and documented in the teacher solution."""
 import hashlib
+import os
 import sqlite3
 import requests
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "dev-secret-change-me"
-PAYMENT_API_TOKEN = "REMOVED_PAYMENT_TOKEN"
+PAYMENT_API_TOKEN = os.environ["PAYMENT_API_TOKEN"]
 
 DB = "shop.db"
 
