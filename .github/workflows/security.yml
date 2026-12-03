@@ -141,7 +141,9 @@ jobs:
             --type cyclonedx \
             --certificate-identity "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/security.yml@refs/heads/master" \
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
-            "${IMAGE}:${GITHUB_SHA}"
+            "${IMAGE}:${GITHUB_SHA}" \
+            > /tmp/sbom-attestation-verification.json
+          echo "SBOM attestation verified successfully."
       - name: Upload SBOM
         uses: actions/upload-artifact@v4
         with:
