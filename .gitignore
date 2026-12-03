@@ -16,3 +16,4 @@ uge-shop-1.0-original.tar.gz
 # Temporary scan outputs
 semgrep-results.json
 semgrep.sarif
+gate-reports/uge-shop-backup/
