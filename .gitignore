@@ -1,0 +1,18 @@
+# Private signing key and local secrets
+cosign.key
+.env
+.env.*
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+tp3-venv/
+
+# Local tools and backup files
+actionlint
+uge-shop-1.0-original.tar.gz
+
+# Temporary scan outputs
+semgrep-results.json
+semgrep.sarif

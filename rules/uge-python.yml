@@ -1,0 +1,51 @@
+rules:
+  - id: flask-debug-enabled
+    languages: [python]
+    severity: WARNING
+    message: Flask debug mode should not be enabled in production.
+    metadata:
+      cwe: "CWE-489"
+      owasp: "A02:2025 Security Misconfiguration"
+    pattern: $APP.run(..., debug=True, ...)
+
+  - id: sql-string-built
+    languages: [python]
+    severity: ERROR
+    message: SQL built using string formatting. Use parameterized queries.
+    metadata:
+      cwe: "CWE-89"
+      owasp: "A05:2025 Injection"
+    pattern-either:
+      - pattern: $DB.execute($QUERY % ...)
+      - pattern: $DB.execute(f"...")
+      - pattern: $DB.execute($QUERY + $INPUT)
+      - pattern: $DB.execute($QUERY.format(...))
+
+  - id: weak-password-hash
+    languages: [python]
+    severity: ERROR
+    message: MD5 or SHA1 is not suitable for password hashing.
+    metadata:
+      cwe: "CWE-328"
+      owasp: "A04:2025 Cryptographic Failures"
+    pattern-either:
+      - pattern: hashlib.md5(...).hexdigest()
+      - pattern: hashlib.sha1(...).hexdigest()
+
+  - id: tls-verification-disabled
+    languages: [python]
+    severity: ERROR
+    message: TLS certificate verification is disabled.
+    metadata:
+      cwe: "CWE-295"
+      owasp: "A02:2025 Security Misconfiguration"
+    pattern: requests.$METHOD(..., verify=False, ...)
+
+  - id: hardcoded-flask-secret
+    languages: [python]
+    severity: ERROR
+    message: Flask secret key is hard-coded. Use an environment variable.
+    metadata:
+      cwe: "CWE-798"
+      owasp: "A07:2025 Identification and Authentication Failures"
+    pattern: $APP.config["SECRET_KEY"] = "$VALUE"
